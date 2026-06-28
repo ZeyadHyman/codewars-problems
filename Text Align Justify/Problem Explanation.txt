@@ -1,0 +1,86 @@
+Problem Explanation:
+You need to write a function called sumIntervals (or sum_intervals depending on the language) that accepts an array of intervals. An interval is represented as an array with two numbers, where the first number is always smaller than the second. Your task is to calculate the total length of all the intervals combined, but overlapping intervals should only be counted once.
+
+Intervals:
+An interval is a range between two numbers. For example, the interval [1, 5] represents the numbers from 1 to 5. The length of the interval is calculated by subtracting the start value from the end value:
+
+css
+Copy code
+[1, 5] has a length of 5 - 1 = 4
+Overlapping Intervals:
+If intervals overlap, their overlap should only be counted once.
+
+For example, the list of intervals:
+
+lua
+Copy code
+[[1, 4], [7, 10], [3, 5]]
+The interval [1, 4] and [3, 5] overlap, so instead of counting them separately, we merge them into a single interval [1, 5], which has a length of 4.
+The interval [7, 10] does not overlap with the others, so it is counted separately with a length of 3.
+The total length is:
+
+css
+Copy code
+4 (for [1, 5]) + 3 (for [7, 10]) = 7
+Steps to Solve:
+Sort the intervals by their starting point. Sorting helps to check for overlaps easily.
+Merge overlapping intervals:
+If two intervals overlap, combine them into a single interval that starts from the smaller starting point and ends at the larger ending point.
+If intervals do not overlap, keep them separate.
+Sum the lengths of the merged intervals to get the total interval length.
+Example Walkthrough:
+Example 1:
+
+text
+Copy code
+sumIntervals([[1, 2], [6, 10], [11, 15]])
+Here, none of the intervals overlap, so the total length is simply the sum of each interval’s length:
+mathematica
+Copy code
+Length of [1, 2] = 2 - 1 = 1
+Length of [6, 10] = 10 - 6 = 4
+Length of [11, 15] = 15 - 11 = 4
+Total length = 1 + 4 + 4 = 9
+Example 2:
+
+text
+Copy code
+sumIntervals([[1, 4], [7, 10], [3, 5]])
+First, sort the intervals: [[1, 4], [3, 5], [7, 10]]
+The intervals [1, 4] and [3, 5] overlap, so we merge them into [1, 5].
+The interval [7, 10] does not overlap with the others, so it stays as is.
+The total length is:
+mathematica
+Copy code
+Length of [1, 5] = 5 - 1 = 4
+Length of [7, 10] = 10 - 7 = 3
+Total length = 4 + 3 = 7
+Example 3:
+
+text
+Copy code
+sumIntervals([[1, 5], [10, 20], [1, 6], [16, 19], [5, 11]])
+First, sort the intervals: [[1, 5], [1, 6], [5, 11], [10, 20], [16, 19]]
+The first three intervals overlap and can be merged into [1, 11].
+The last two intervals overlap and can be merged into [10, 20].
+The total length is:
+mathematica
+Copy code
+Length of [1, 11] = 11 - 1 = 10
+Length of [10, 20] = 20 - 10 = 10
+Since there is overlap between these two intervals at 10 and 11, we only count their combined length once.
+Total length = 19
+Important Edge Cases:
+Non-overlapping intervals: Intervals that are completely separate should just have their lengths added.
+Overlapping intervals: Intervals that overlap should be merged, and their overlapping parts should not be counted twice.
+Large intervals: The function must handle very large intervals, including negative and positive ranges. For example:
+text
+Copy code
+sumIntervals([[0, 20], [-100000000, 10], [30, 40]]) => 100000030
+Conclusion:
+The sumIntervals function must:
+
+Sort intervals by their starting point.
+Merge overlapping intervals by adjusting the start and end points.
+Sum the lengths of all merged intervals, ensuring overlaps are not counted more than once.
+This approach ensures that you handle all possible interval combinations correctly.
